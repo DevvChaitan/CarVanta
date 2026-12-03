@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carvanta"
+version = "0.1.0"
+description = "Used-car price prediction for the Indian market"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "catboost>=1.2.8",
+    "joblib>=1.4",
+    "lightgbm>=4.5",
+    "matplotlib>=3.9",
+    "numpy>=1.26,<3",
+    "optuna>=4.0",
+    "pandas>=2.2,<4",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "streamlit>=1.40",
+    "xgboost>=2.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

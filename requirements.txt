@@ -1,11 +1,3 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-optuna
-lightgbm
-xgboost
-catboost
-streamlit
-joblib
+-e .
+seaborn>=0.13
+jupyterlab>=4.2
