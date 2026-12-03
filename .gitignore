@@ -26,9 +26,11 @@ Thumbs.db
 # Generated model and output files
 models/*
 !models/.gitkeep
+!models/carvanta_model.joblib
 outputs/*
 !outputs/.gitkeep
 *.joblib
+!models/carvanta_model.joblib
 *.pkl
 *.pickle
 

@@ -1,10 +1,12 @@
 # CarVanta
 
+[**Launch the live Streamlit app**](https://carvanta.streamlit.app/)
+
 ### Indian used-car price prediction
 
 CarVanta estimates the market price of a pre-owned car from its make, model, age, distance driven, specifications, ownership, and location. It combines a reproducible machine-learning training pipeline with a Streamlit interface for individual estimates and batch predictions.
 
-**Status:** The first tuned model and local app are ready. A public app deployment is still pending.
+**Status:** Deployed on Streamlit Community Cloud.
 
 ## How it works
 
@@ -30,7 +32,7 @@ The validation comparison is saved to `outputs/model_comparison.csv` after train
 
 The app lets a user enter car details and receive an estimated price with an indicative +/- 5% range. The range is a simple guide, not a statistical confidence interval. Users can also upload a CSV with the supplied feature columns to download batch predictions.
 
-**Live demo:** Not deployed yet. [Open the Streamlit app source](./app.py); follow the local setup below to run it. A public app URL will be added after deployment.
+**Live demo:** [carvanta.streamlit.app](https://carvanta.streamlit.app/). The app source is in [`app.py`](./app.py).
 
 ## Data and project files
 
@@ -39,7 +41,7 @@ The app lets a user enter car details and receive an estimated price with an ind
 - [`notebooks/01_data_exploration.ipynb`](./notebooks/01_data_exploration.ipynb) contains the executed data exploration, charts, and saved evaluation results.
 - [`src/carvanta/`](./src/carvanta/) contains the reusable data, training, and prediction code.
 
-Generated model files and predictions are ignored by Git. A fresh checkout needs a training run before the app can make predictions.
+The fitted XGBoost model is included in the repository so the deployed app can load it. Optuna studies, evaluation reports, and generated predictions remain local under `outputs/`.
 
 ## Run locally
 
@@ -52,19 +54,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Train and evaluate the pipeline from the repository root:
+The checked-in model lets you launch the app directly after installing dependencies:
+
+```bash
+streamlit run app.py
+```
+
+To retrain and evaluate the pipeline from the repository root:
 
 ```bash
 python -m carvanta.train --trials 12 --folds 3 --tuning-rows 8000
 ```
 
-Optuna studies are saved under `outputs/optuna/` and resume up to the requested total trial count. Increase `--trials` (for example, to 20) for a longer search. The model is saved under `models/`, metrics and comparison results under `outputs/`, and test predictions to `outputs/test_predictions.csv`.
-
-Launch the app after training:
-
-```bash
-streamlit run app.py
-```
+Optuna studies are saved under `outputs/optuna/` and resume up to the requested total trial count. Increase `--trials` (for example, to 20) for a longer search. The updated fitted model is saved under `models/`, metrics and comparison results under `outputs/`, and test predictions to `outputs/test_predictions.csv`.
 
 ## Repository layout
 
@@ -73,7 +75,7 @@ Datasets/       Supplied CSV files
 docs/           Project brief
 notebooks/      Data exploration and results
 src/carvanta/   Data preparation, tuning, evaluation, and prediction
-models/         Local fitted model artifacts (not committed)
+models/         Fitted XGBoost model used by the app
 outputs/        Local metrics and predictions (not committed)
 app.py          Streamlit interface
 ```
