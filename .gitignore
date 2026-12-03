@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tools
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Generated model and output files
+models/*
+!models/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+
+# Logs and temporary files
+*.log
+tmp/
